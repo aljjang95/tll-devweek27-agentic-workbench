@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevWeek 2027 Agentic Release &amp; Clean-Compute Workbench</title>
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --card: #ffffff;
+      --ink: #141414;
+      --muted: #5b5e66;
+      --line: #e4e4df;
+      --accent: #0f62fe;
+      --green: #0b7a4b;
+      --amber: #b25e09;
+      --red: #c42b1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 30px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 24px;
+    }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-size: 27px; margin: 6px 0; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0; max-width: 780px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--card);
+    }
+    .badge.ok { border-color: #9dd8be; background: #eefaf4; color: var(--green); }
+    .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .card h2 { font-size: 16.5px; margin: 0 0 6px; }
+    .desc { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    button {
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      border-radius: 6px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    textarea {
+      width: 100%; min-height: 125px; padding: 10px; border: 1px solid var(--line); border-radius: 8px;
+      font: 12.5px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; background: #fcfcfa;
+    }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+    input[type="range"], input[type="text"] { width: 100%; }
+    input[type="text"] { padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font-size: 12.5px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+    @media (max-width: 680px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; background: var(--bg); }
+    .kpi .k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .v { font-size: 17px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+    th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    th { font-size: 11px; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill.ok { background: #eefaf4; color: var(--green); }
+    .pill.warn { background: #fff4e5; color: var(--amber); }
+    .pill.err { background: #fdecea; color: var(--red); }
+    pre {
+      background: #141414; color: #f4f4f0; padding: 12px; border-radius: 8px;
+      font-size: 11.5px; overflow-x: auto; margin: 10px 0 0; line-height: 1.45; max-height: 230px;
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Open-Source MIT Developer Workbench · DeveloperWeek 2027 Hackathon</div>
+        <h1>6-Agent Release Gate, OpenShift Hardener &amp; Clean-Compute Workbench</h1>
+        <p class="sub">
+          Unified ESM workbench orchestrating <strong>Kilo</strong> diff risk auditing, <strong>Red Hat</strong> OpenShift <code>restricted-v2</code> container hardening, <strong>Crusoe</strong> clean-energy GPU routing, <strong>SerpApi</strong> deep-link provenance grounding, <strong>GitKraken</strong> commit-DAG conflict ordering, and a <strong>MESCIUS</strong> reactive telemetry data grid.
+        </p>
+      </div>
+      <div class="badges">
+        <span class="badge ok">node --test 7/7 PASS</span>
+        <span class="badge">6 Sponsor Tracks Unified</span>
+        <span class="badge"><a href="https://github.com/aljjang95/tll-devweek27-agentic-workbench" target="_blank" rel="noopener">MIT GitHub Repo</a></span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Kilo Diff Audit + Crusoe Clean-GPU Router + GitKraken Merge DAG</h2>
+        <p class="desc">Edit the unified Git diff or switch presets to execute the live browser-native 6-agent pipeline (<code>src/workbench-engine.mjs</code>).</p>
+        <div class="presets">
+          <button data-scenario="clean">Clean Tested Release PR (APPROVE)</button>
+          <button data-scenario="untested">Large Feature Without Tests (REVISE)</button>
+          <button data-scenario="risky">Leaked Key &amp; eval() Patch (BLOCK)</button>
+        </div>
+        <textarea id="diffBox"></textarea>
+
+        <div class="controls">
+          <div>
+            <label for="latRange">Crusoe P95 Latency SLO: <span id="latVal">220 ms</span></label>
+            <input id="latRange" type="range" min="130" max="300" step="10" value="220" />
+          </div>
+          <div>
+            <label for="costRange">Max Inference Budget ($ / 1M tok): <span id="costVal">$1.90</span></label>
+            <input id="costRange" type="range" min="0.70" max="2.50" step="0.10" value="1.90" />
+          </div>
+          <div>
+            <label for="imgInput">Red Hat Container Image Spec</label>
+            <input id="imgInput" type="text" value="quay.io/acme/order-service:latest" />
+          </div>
+          <div>
+            <label for="topicInput">SerpApi Advisory Grounding Query</label>
+            <input id="topicInput" type="text" value="OpenShift restricted-v2 PodSecurity Standards" />
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><div class="k">Kilo Verdict</div><div class="v" id="kVerdict">-</div></div>
+          <div class="kpi"><div class="k">Red Hat SCC</div><div class="v" id="kRedhat">-</div></div>
+          <div class="kpi"><div class="k">Crusoe GPU</div><div class="v" id="kCrusoe">-</div></div>
+          <div class="kpi"><div class="k">CO₂ Saved</div><div class="v" id="kCarbon">-</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Red Hat Auto-Hardened OpenShift Manifest &amp; GitKraken Merge Plan</h2>
+        <p class="desc">Automatically upgrades unpinned/root specs to <code>restricted-v2</code> SecurityContextConstraints and computes conflict-minimizing branch merge order.</p>
+        <div id="mergeBanner" style="font-size:12.5px;margin-bottom:8px;"></div>
+        <pre id="hardenedOut"></pre>
+        <div id="serpOut" style="margin-top:12px;font-size:12.5px;"></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2>3. MESCIUS Reactive Telemetry Pivot Grid (Wijmo / SpreadJS Schema Ready)</h2>
+          <p class="desc" style="margin:0;">Click any column header to sort; exports clean CSV with real-time P95 SLA breach highlighting.</p>
+        </div>
+        <button class="primary" id="downloadCsvBtn">Export MESCIUS Telemetry CSV</button>
+      </div>
+      <table>
+        <thead>
+          <tr id="gridHead"></tr>
+        </thead>
+        <tbody id="gridBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script type="module">
+    import { runAgenticWorkbenchPipeline } from "./src/workbench-engine.mjs";
+
+    const DIFFS = {
+      clean: [
+        "+++ b/src/checkout-router.js",
+        "+export function verifyOrderTotal(items) {",
+        "+  return items.reduce((sum, it) => sum + Math.max(0, it.priceCents * it.qty), 0);",
+        "+}",
+        "+++ b/test/checkout-router.test.js",
+        "+assert.equal(verifyOrderTotal([{ priceCents: 1500, qty: 2 }]), 3000);"
+      ].join("\n"),
+      untested: Array.from({ length: 18 }, (_, i) => (
+        i === 0 ? "+++ b/src/batch-worker.js" : `+export const step_${i} = (x) => x + ${i};`
+      )).join("\n"),
+      risky: [
+        "+++ b/src/legacy-handler.js",
+        "+const api_key = \"sk_prod_9988776655443322\";",
+        "+export const run = (raw) => eval(raw);"
+      ].join("\n")
+    };
+
+    const SAMPLE_SERP = [
+      { title: "Red Hat OpenShift 4.17 Managing SCCs", link: "https://docs.redhat.com/en/documentation/openshift_container_platform/4.17/html/authentication_and_authorization/managing-pod-security-policies", snippet: "The restricted-v2 SCC enforces runAsNonRoot and drops ALL capabilities." },
+      { title: "Kubernetes Pod Security Standards", link: "https://kubernetes.io/docs/concepts/security/pod-security-standards/", snippet: "Disallows privilege escalation and restricts volume types." },
+      { title: "Bare Homepage (Filtered Out)", link: "https://kubernetes.io/", snippet: "Filtered because bare homepages lack entity-level specification grounding." }
+    ];
+
+    const SAMPLE_BRANCHES = [
+      { name: "feat/crusoe-router", files: ["src/router.mjs", "src/crusoe.mjs"], linesChanged: 140 },
+      { name: "feat/kilo-diff-gate", files: ["src/router.mjs", "src/kilo.mjs"], linesChanged: 85 },
+      { name: "chore/redhat-ubi9-manifest", files: ["deploy/openshift.yaml"], linesChanged: 34 }
+    ];
+
+    let currentState = null;
+    let sortCol = "p95LatencyMs";
+    let sortDesc = true;
+
+    function execute() {
+      const lat = Number(document.getElementById("latRange").value);
+      const cost = Number(document.getElementById("costRange").value);
+      document.getElementById("latVal").textContent = `${lat} ms`;
+      document.getElementById("costVal").textContent = `$${cost.toFixed(2)}`;
+
+      currentState = runAgenticWorkbenchPipeline({
+        diffText: document.getElementById("diffBox").value,
+        containerSpec: { image: document.getElementById("imgInput").value },
+        inferenceSlo: { maxLatencyMs: lat, maxCostPer1MUsd: cost },
+        groundingInput: { topic: document.getElementById("topicInput").value, organicResults: SAMPLE_SERP },
+        branches: SAMPLE_BRANCHES
+      });
+
+      const v = currentState.kilo.verdict;
+      const cls = v === "APPROVE" ? "ok" : v === "REVISE" ? "warn" : "err";
+      document.getElementById("kVerdict").innerHTML = `<span class="pill ${cls}">${v} (${currentState.kilo.readinessScore})</span>`;
+      document.getElementById("kRedhat").innerHTML = `<span class="pill ok">restricted-v2 (${currentState.redhat.violationCount} fixed)</span>`;
+      document.getElementById("kCrusoe").textContent = currentState.crusoe.routed ? currentState.crusoe.selected.id.replace("crusoe-", "") : "SLO_MISS";
+      document.getElementById("kCarbon").textContent = currentState.crusoe.routed ? `-${currentState.crusoe.selected.carbonSavedPct}%` : "N/A";
+
+      const gk = currentState.gitkraken;
+      document.getElementById("mergeBanner").innerHTML =
+        `<strong>GitKraken Merge Order:</strong> <code>${gk.recommendedMergeOrder.join(" &rarr; ")}</code> ` +
+        `(${gk.conflictHotspots.length} hotspot on <code>${gk.conflictHotspots[0]?.sharedFiles.join(", ") || "none"}</code>)`;
+
+      document.getElementById("hardenedOut").textContent = JSON.stringify({
+        kiloFindings: currentState.kilo.findings,
+        redhatHardenedContainer: currentState.redhat.hardenedSpec
+      }, null, 2);
+
+      document.getElementById("serpOut").innerHTML =
+        `<strong>SerpApi Grounded Citations (${currentState.serpapi.verifiedCount} verified / ${currentState.serpapi.rejectedCount} homepage rejected):</strong><br/>` +
+        currentState.serpapi.verifiedCitations.map(c => `&bull; <a href="${c.url}" target="_blank" rel="noopener">${c.title}</a> &mdash; ${c.snippet}`).join("<br/>");
+
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const cols = currentState.mescius.wijmoColumns;
+      document.getElementById("gridHead").innerHTML = cols.map(c =>
+        `<th data-col="${c.binding}">${c.header}${sortCol === c.binding ? (sortDesc ? " ▼" : " ▲") : ""}</th>`
+      ).join("");
+
+      const rows = [...currentState.mescius.rows].sort((a, b) => {
+        const av = a[sortCol], bv = b[sortCol];
+        const cmp = typeof av === "number" ? av - bv : String(av).localeCompare(String(bv));
+        return sortDesc ? -cmp : cmp;
+      });
+
+      document.getElementById("gridBody").innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.sponsorTrack}</strong></td>
+          <td>${r.runCount}</td>
+          <td>${r.meanLatencyMs.toFixed(1)} ms</td>
+          <td>${r.p95LatencyMs.toFixed(1)} ms</td>
+          <td>$${r.totalCostUsd.toFixed(4)}</td>
+          <td><span class="pill ${r.slaStatus === 'HEALTHY' ? 'ok' : 'err'}">${r.slaStatus}</span></td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll("#gridHead th").forEach(th => {
+        th.addEventListener("click", () => {
+          const col = th.dataset.col;
+          if (sortCol === col) sortDesc = !sortDesc;
+          else { sortCol = col; sortDesc = true; }
+          renderGrid();
+        });
+      });
+    }
+
+    document.querySelectorAll(".presets button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("diffBox").value = DIFFS[btn.dataset.scenario];
+        execute();
+      });
+    });
+    for (const id of ["diffBox", "latRange", "costRange", "imgInput", "topicInput"]) {
+      document.getElementById(id).addEventListener("input", execute);
+    }
+    document.getElementById("downloadCsvBtn").addEventListener("click", () => {
+      if (!currentState) return;
+      const blob = new Blob([currentState.mescius.csvExport], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "mescius_workbench_telemetry.csv";
+      a.click();
+    });
+
+    document.getElementById("diffBox").value = DIFFS.clean;
+    execute();
+  </script>
+</body>
+</html>

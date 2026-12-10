@@ -1,0 +1,10 @@
+{
+  "name": "tll-devweek27-agentic-workbench",
+  "version": "1.0.0",
+  "description": "Multi-Agent Developer Release, Container Hardening, Clean-Compute Inference Routing & Telemetry Grid Workbench for DeveloperWeek 2027 Hackathon",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/workbench.test.mjs"
+  }
+}
