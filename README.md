@@ -1,5 +1,15 @@
 # tll-devweek27-agentic-workbench
 
+[![Live Interactive Demo](https://img.shields.io/badge/Live_Demo-HTTP_200-0b7a4b)](https://aljjang95.github.io/tll-devweek27-agentic-workbench/)
+[![1080p Demo Video](https://img.shields.io/badge/1080p_Demo_Video-MP4_Direct-0f62fe)](https://media.tllhouse.com/wave11-511k-20261210/DevWeek27_Agentic_Workbench_Demo_1080p.mp4)
+[![License: MIT](https://img.shields.io/badge/License-MIT-141414)](LICENSE)
+
+![Cover Preview](https://media.tllhouse.com/wave11-511k-20261210/devweek27_workbench_cover_1200x800.png)
+
+- **Live Interactive Dashboard**: https://aljjang95.github.io/tll-devweek27-agentic-workbench/
+- **1080p Narrated Walkthrough Video (MP4)**: https://media.tllhouse.com/wave11-511k-20261210/DevWeek27_Agentic_Workbench_Demo_1080p.mp4
+- **High-Key 1200x800 Cover**: https://media.tllhouse.com/wave11-511k-20261210/devweek27_workbench_cover_1200x800.png
+
 Open-source (`MIT License`) **6-Agent Release Gate, OpenShift Container Hardener, Clean-Compute Inference Router & Reactive Telemetry Grid Workbench** built for the **[DeveloperWeek 2027 Hackathon](https://developerweek-2027-hackathon.devpost.com/)**.
 
 - **Live Interactive Workbench**: https://aljjang95.github.io/tll-devweek27-agentic-workbench/
