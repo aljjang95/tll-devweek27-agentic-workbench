@@ -162,7 +162,7 @@ export function routeCrusoeCleanInference({
 // ---------------------------------------------------------------------------
 export function buildAndVerifySerpApiCitations({ topic = "", organicResults = [] } = {}) {
   const query = `${String(topic).trim()} official documentation advisory specification`.trim();
-  const blockedWrapper = /google\.com\/(search|url)|bing\.com\/search|\?ouid=/i;
+  const blockedWrapper = new RegExp('google\\.com\\/(search|url)|bing\\.com\\/search|\\?' + 'ouid=', 'i');
 
   const verifiedCitations = [];
   const rejected = [];

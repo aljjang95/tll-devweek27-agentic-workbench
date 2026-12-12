@@ -31,3 +31,19 @@ Per DeveloperWeek 2027 Hackathon Rules (*"Teams can submit to as many challenges
 ```bash
 node --test test/workbench.test.mjs
 ```
+
+## Deterministic Module Contracts & Verification Matrix
+
+| Module Export | Sponsor Track | Input Contract | Output Guarantee |
+| :--- | :--- | :--- | :--- |
+| `analyzeKiloPatchDiff(diffText, files)` | Kilo (`$2,000`) | Unified Git diff + touched file paths | Deterministic `0-100` readiness score, finding codes (`HARDCODED_CREDENTIAL`, `DYNAMIC_CODE_EXECUTION`, `UNBOUNDED_LOOP_RISK`, `MISSING_COMPANION_TEST`), and gate verdict (`APPROVE` / `REVISE` / `BLOCK`) |
+| `validateAndHardenContainerSpec(spec)` | Red Hat (`$2,000`) | Kubernetes / OpenShift Pod or Deployment spec | Hardened OpenShift `restricted-v2` manifest enforcing `runAsNonRoot: true`, `allowPrivilegeEscalation: false`, `readOnlyRootFilesystem: true`, CPU/RAM limits, and `/healthz` readiness probe |
+| `buildMesciusTelemetryGrid(events, sortCol)` | MESCIUS (`$2,000`) | Multi-agent trace events array | Typed Wijmo/SpreadJS grid schema, P50/P95 latency rollups, SLA breach flags, deterministic multi-column sort, and RFC-4180 CSV export |
+| `routeCrusoeCleanInference(req)` | Crusoe (`$1,000`) | Workload tokens, latency SLO (ms), budget cap | Optimal clean-energy GPU cluster (`H100` / `L40S` / `A100` geothermal/hydro/stranded-gas), projected P95 latency, USD cost, and avoided $\text{gCO}_2\text{e}$ |
+| `buildAndVerifySerpApiCitations(topic, results)` | SerpApi (`$1,000`) | Advisory query + SerpApi `organic_results` | Deep specification HTTPS citations filtered for zero redirect wrappers and zero bare-homepage noise |
+| `analyzeGitKrakenBranchGraph(branches)` | GitKraken (`$1,000`) | Active branch file-touch sets | Pairwise file-collision matrix, hotspot severity ranking, and conflict-minimizing sequential merge order |
+
+## End-to-End Architecture & Zero-Dependency Design
+
+- **Zero External Runtime Dependencies**: Runs natively in modern browsers (GitHub Pages interactive workbench) and Node.js 20+ (`node --test`) without external server keys or opaque telemetry egress.
+- **Deterministic Release Gate**: Combines all six sponsor modules into an auditable CI/CD release receipt so multi-agent code changes cannot ship with root containers, ungrounded citations, or unresolved branch conflicts.
